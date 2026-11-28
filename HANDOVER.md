@@ -10,7 +10,7 @@ Till nästa session. Regler: `CLAUDE.md` och `STANDARD.md` här, och varje apps 
 | Budget buddy | `budget-buddy` | main | 0.12.214 |
 | Football, not soccer | `Football-not-soccer` | main | 0.16.118 |
 | Shopping buddy | `Shopping-buddy` | main | 0.1.26 |
-| Power buddy (ny) | `Power-buddy` | main | 0.1.16 |
+| Power buddy (ny) | `Power-buddy` | main | 0.1.46 |
 
 Alla tester gröna 2026-11-28 (enhet, `*.node.mjs`, UI i Chromium).
 
@@ -46,6 +46,12 @@ Verktygen ligger i `template/tools/` (kopiera inte in dem i apparna):
 - Historik 2022-11 → idag inne för alla zoner. Backfill-fixar: "alla zoner identiska" bara senaste veckan; tidsbytesdagar tål källans time_end ±1 h; hela månader committas även om backfill stoppar.
 - Alla appar: `install.js` visar "Öppna i Chrome/Safari" i Messenger m.fl. inbyggda webbläsare (osynkad data annars). Ej provat i riktig Messenger.
 - Förslag ej gjort: Ladda bil 18–07 (natten billigast 02–04) – användaren avböjde för nu.
+
+## Session 2026-11-28 sen kväll (Power buddy 0.1.16 → 0.1.46)
+- Flikar: Dag, Månad, Zoner, Inst. (Vecka borttagen). Dag = en dag i taget, svep/‹ › bakåt i historiken och fram till imorgon, rubriken → idag. `touch-action: pan-y` på hela sidan (krävs för svep på riktig telefon).
+- Dag överst: tidslinje Nu → 🌙 billig start (▼ %) → när priset vänder uppåt (▲ %), `cheapUntil()` = 10 % över nattens botten. Annan dag: börjar med dagens dyraste timme. Under: Pris per timme (staplar, höjd efter pris). Inga kronor, inga programrader vid gemensam tid, "spotpris" bytt mot "utan skatt och avgifter".
+- Zoner: egen flik, bara SE1–SE4 (inga stadsnamn). Månad: "Om du följt planen" i %.
+- Användaren vill ha få ord, pilar/färger/emojis, ram runt kort (aldrig kantfärg), öre/kWh.
 
 ## Öppet
 - `presentation`/"Så ser de ut" på flyinggooner.github.io har bara skärmbilder av fyra appar; README där säger "One template, four apps". Lägg till Shopping buddy när den har skärmbilder och `docs/presentation.html`.
