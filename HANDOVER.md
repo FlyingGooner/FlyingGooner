@@ -5,12 +5,12 @@ Till nästa session. Regler: `CLAUDE.md` och `STANDARD.md` här, och varje apps 
 ## Läge
 | App | Repo | Gren | Version |
 |---|---|---|---|
-| Fitness buddy | `simple-nutrition` | master | 0.14.237 |
-| Task buddy | `Stress-control` | main | 0.2.167 |
-| Budget buddy | `budget-buddy` | main | 0.12.213 |
-| Football, not soccer | `Football-not-soccer` | main | 0.16.117 |
-| Shopping buddy | `Shopping-buddy` | main | 0.1.25 |
-| Power buddy (ny) | `Power-buddy` | main | 0.1.2 |
+| Fitness buddy | `simple-nutrition` | master | 0.14.238 |
+| Task buddy | `Stress-control` | main | 0.2.168 |
+| Budget buddy | `budget-buddy` | main | 0.12.214 |
+| Football, not soccer | `Football-not-soccer` | main | 0.16.118 |
+| Shopping buddy | `Shopping-buddy` | main | 0.1.26 |
+| Power buddy (ny) | `Power-buddy` | main | 0.1.16 |
 
 Alla tester gröna 2026-11-28 (enhet, `*.node.mjs`, UI i Chromium).
 
@@ -38,8 +38,17 @@ Verktygen ligger i `template/tools/` (kopiera inte in dem i apparna):
 - `template/tools/security.mjs` och agenten `.claude/agents/sakerhet.md`. Första granskningen: inga höga fynd.
 - Kvar från granskningen: Budget buddy `rates.yml` `git pull --rebase -X theirs` kan skriva över samtidiga ändringar (Medel); `actions/checkout@v4` olåst i Task/Fitness/Budget/Football (Låg); Budget `update-rates.mjs` saknar storleksgräns/`redirect: 'error'` (Låg); flyinggooner.github.io skriv ut `connect-src 'none'` (Låg). Ej granskat fullt: Radera all data i Task/Fitness/Budget/Shopping, `validate()` i sin helhet, krypton i `backup.js`, git-historik.
 
+## Session 2026-11-28 kväll (Power buddy 0.1.2 → 0.1.16)
+- Idag: priset nu som egen ruta (ram runt, aldrig kantfärg), plan "Bäst att starta allt fr. 22:00" när en tid duger för alla (`planAll` i store.js), "Sätt timern på X h", % och ca kr mot att starta nu, rader "22:00–00:00". Kortet "Med appen senaste 12 månaderna" (bakåttest `backtest()`, planens tid mot att starta när fönstret öppnar). Ritas om exakt på kvartsslaget.
+- Förval: Hushållsel (disk, tvätt, torktumlare, dusch; `note`) + Ladda bil; gamla oförändrade Disk+Tvätt slås ihop. Typisk effekt `KW_GUESS` när kW saknas (sägs i appen).
+- Välkommen: inget förval för debitering (Månadssnitt först, vanligast).
+- Vecka/Månad stramare, svep var som helst ovanför menyn; Månad har "Om du följt planen".
+- Historik 2022-11 → idag inne för alla zoner. Backfill-fixar: "alla zoner identiska" bara senaste veckan; tidsbytesdagar tål källans time_end ±1 h; hela månader committas även om backfill stoppar.
+- Alla appar: `install.js` visar "Öppna i Chrome/Safari" i Messenger m.fl. inbyggda webbläsare (osynkad data annars). Ej provat i riktig Messenger.
+- Förslag ej gjort: Ladda bil 18–07 (natten billigast 02–04) – användaren avböjde för nu.
+
 ## Öppet
 - `presentation`/"Så ser de ut" på flyinggooner.github.io har bara skärmbilder av fyra appar; README där säger "One template, four apps". Lägg till Shopping buddy när den har skärmbilder och `docs/presentation.html`.
 - Fitness buddy, Task buddy, Budget buddy och Football har fortfarande `single-html.yml` (bot-commits). Stäng av som i Shopping buddy om varningarna om overifierade commits stör.
-- Power buddy: historik från 2022 ej hämtad (kör `prices.yml` för hand med backfill). Inte provad på riktig telefon.
+- Power buddy: inte provad fullt på riktig telefon (användaren testar löpande).
 - Startsidans första bild säger "Fem appar" med fyra ikoner (Shopping och Power saknas).
