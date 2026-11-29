@@ -47,6 +47,7 @@ Neutrala ytor (samma i alla appar, 2026-11-17): ljust `--surface` `#f1f1f4`, `--
 
 ## Övrigt
 - Fokus: 3 px ram i `--primary`, 2 px avstånd.
+- Ingen markering (2026-11-29): text som inte är klickbar eller skrivbar ska inte gå att markera (långt tryck). Regeln `body { user-select: none }` med undantag för `input`, `textarea`, `select`, `[contenteditable]` och backupkoden (`.pwd-show`) ligger i M3-lagret i alla appar, före Fokus.
 - Rörelse: M3 Expressive (fjäderrörelse på dialoger och tryckform på knappar) får finnas; stängs av vid `prefers-reduced-motion`.
 - Ikoner: emojier eller egna SVG.
 - Tryckytor minst 48 × 48 px.
