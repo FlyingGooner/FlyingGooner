@@ -27,6 +27,7 @@ Neutrala ytor (samma i alla appar, 2026-11-17): ljust `--surface` `#f1f1f4`, `--
 ## Former
 - Skala: `--r-xs` 4, `--r-sm` 8, `--r-md` 12, `--r-lg` 20, `--r-xl` 28 (dialoger), `--r-full` 999 (knappar, chips, pill).
 - Kort: fyllda kort (`--surface-container`) utan skugga.
+- Kantfärg (2026-12-03): aldrig en färgad kant bara på en sida (t.ex. `border-left` som accent på kort eller rutor). Ska något ha en färgad kant går den alltid runtom (`border` eller `box-shadow: inset 0 0 0 …`). Avdelare mellan segment (`.seg + .seg`) räknas inte.
 
 ## Knappar (Common buttons)
 - Helt rundade, ingen skugga i vila. Välj typ efter vikt:
