@@ -15,11 +15,11 @@ Till nästa session. Regler: `CLAUDE.md` och `STANDARD.md` här, och varje apps 
 Alla tester gröna 2026-11-28 (enhet, `*.node.mjs`, UI i Chromium).
 
 ## Köra testerna i en molnsession (ingen Edge, ingen PowerShell)
-Verktygen ligger i `template/tools/` (kopiera inte in dem i apparna):
-- **UI:** `node ../FlyingGooner/template/tools/ui-run.js $PWD <app>.html` från appens mapp. Låser datum från `today.txt`, läser `ui-seed.json`, laddar `ui-before.js`, stoppar nätet.
+Verktygen ligger i repot `Template` (`../template/tools/`) (kopiera inte in dem i apparna):
+- **UI:** `node ../template/tools/ui-run.js $PWD <app>.html` från appens mapp. Låser datum från `today.txt`, läser `ui-seed.json`, laddar `ui-before.js`, stoppar nätet.
 - **Enhet, moduler** (Task, Budget, Shopping): `node tools/node-unit.mjs tools/tests/unit.test.js`.
-- **Enhet, vanliga skript:** Football `node ../FlyingGooner/template/tools/unit-plain.mjs tools/tests/unit.test.js version.js store.js`; Fitness `node ../FlyingGooner/template/tools/unit-plain.mjs tools/tests/unit.test.js data/foods.js`.
-- **Säkerhet:** `node ../FlyingGooner/template/tools/security.mjs` från appens mapp (fel = exit 1). Granskning av alla appar: agenten `sakerhet`.
+- **Enhet, vanliga skript:** Football `node ../template/tools/unit-plain.mjs tools/tests/unit.test.js version.js store.js`; Fitness `node ../template/tools/unit-plain.mjs tools/tests/unit.test.js data/foods.js`.
+- **Säkerhet:** `node ../template/tools/security.mjs` från appens mapp (fel = exit 1). Granskning av alla appar: agenten `sakerhet`.
 - Skärmbilder: Playwright (`require('playwright')`), 400–412 px, ljust och mörkt. Titta på dem innan något kallas klart.
 
 ## Gjort i den här sessionen (kort)
@@ -27,7 +27,7 @@ Verktygen ligger i `template/tools/` (kopiera inte in dem i apparna):
 - **Task buddy:** Kalender-flik (månad, prickar, kommande ärenden, svep, + Nytt ärende på vald dag, filter), läsläge för ärenden, färgens betydelse i väljaren, ram runt om.
 - **Fitness buddy:** viktprognos i Vecka/Månad (trend + veckodagsmönster, tak 1 %/v, "väntat vid start"), generiska livsmedelsnamn (inga märken), Ta bort vikt, Bakåt stänger dialoger.
 - **Granskning av alla appar** med buggfixar (se respektive git-logg 2026-11-27/28).
-- `STANDARD.md`, `CLAUDE.md` och `template/` här är **rekonstruerade** ur apparna – originalen fanns bara på datorn. Ersätt om de finns kvar.
+- `STANDARD.md` och `CLAUDE.md` här är **rekonstruerade** ur apparna – originalen fanns bara på datorn. Ersätt om de finns kvar.
 
 ## Power buddy (2026-11-28)
 - Elpris (kvartspris SE1–SE4) och "Planen": t.ex. "Disk fr. 22:45" = tidigaste start inom programmets startfönster vars snitt ligger högst 10 % (min 2 öre) över bästa. Frågar bara elområde (postnummer eller val) och debitering (kvart förval / timme / månadssnitt / fast). Idag = dashboard med alla zoner. Gul `#ffcc00`. Spec: `Power-buddy/docs/SPEC.md`.
@@ -35,7 +35,7 @@ Verktygen ligger i `template/tools/` (kopiera inte in dem i apparna):
 - Byggd i separat session (bara power-buddy som källa – fick inte skrivrätt till andra repon; flerrepo-steg görs därför från en session som startats med alla repon).
 
 ## Säkerhet (2026-11-28)
-- `template/tools/security.mjs` och agenten `.claude/agents/sakerhet.md`. Första granskningen: inga höga fynd.
+- `../template/tools/security.mjs` och agenten `.claude/agents/sakerhet.md`. Första granskningen: inga höga fynd.
 - Kvar från granskningen: Budget buddy `rates.yml` `git pull --rebase -X theirs` kan skriva över samtidiga ändringar (Medel); `actions/checkout@v4` olåst i Task/Fitness/Budget/Football (Låg); Budget `update-rates.mjs` saknar storleksgräns/`redirect: 'error'` (Låg); flyinggooner.github.io skriv ut `connect-src 'none'` (Låg). Ej granskat fullt: Radera all data i Task/Fitness/Budget/Shopping, `validate()` i sin helhet, krypton i `backup.js`, git-historik.
 
 ## Session 2026-11-28 kväll (Power buddy 0.1.2 → 0.1.16)

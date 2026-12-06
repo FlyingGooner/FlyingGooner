@@ -2,7 +2,7 @@
 
 > **Rekonstruerad 2026-11-28** ur hur de fyra apparna faktiskt är byggda (Task buddy, Fitness buddy, Budget buddy, Football, not soccer), eftersom originalet `../STANDARD.md` bara fanns på datorn. Finns originalet kvar: ersätt den här filen med det, och behåll gärna det som saknas där. Apparnas `CLAUDE.md` hänvisar hit med `../STANDARD.md`; i molnsessioner ligger filen i repot `FlyingGooner`.
 
-Stil: `STIL.md` (strikt Material 3). Gemensamma filer: `template/` (kopiera oförändrade, ändra bara i mallen och kopiera ut till alla appar).
+Stil: `STIL.md` (strikt Material 3). Gemensamma filer: repot `Template` (`../template/`, kopiera oförändrade, ändra bara i mallen och kopiera ut till alla appar).
 
 ## 1. Mobil-först PWA utan server
 - Byggd för telefon (390 px). Ingen inloggning, ingen server, inget konto, ingen synk.
@@ -44,7 +44,7 @@ Varje app med användardata har kortet **Data** under Inställningar:
 
 ## 7. Tester
 - `tools/tests/unit.test.js` (store-logik, T-API, körs i Node med `tools/node-unit.mjs`), `*.node.mjs` (`node:test`), `ui.test.js` (klickar i testbygget; `today.txt` låser datum, `ui-seed.json` = testdata). Testerna använder aldrig nätet.
-- **Säkerhet:** `node ../FlyingGooner/template/tools/security.mjs` i appens mapp (CSP, farliga mönster, externa adresser, hemligheter, service worker, gemensamma filer, GitHub Actions). Inga fel får finnas före commit. Fördjupad granskning: agenten `sakerhet` (`.claude/agents/sakerhet.md`).
+- **Säkerhet:** `node ../template/tools/security.mjs` i appens mapp (CSP, farliga mönster, externa adresser, hemligheter, service worker, gemensamma filer, GitHub Actions). Inga fel får finnas före commit. Fördjupad granskning: agenten `sakerhet` (`.claude/agents/sakerhet.md`).
 
 ## 8. Alla mina appar
 Inställningar → Allmänt → **Alla mina appar**: varje app med Öppna, Ladda ner (HTML) och GitHub; den egna markerad "(den här)". Lägg till nya appar i alla appar samtidigt.
