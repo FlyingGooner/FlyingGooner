@@ -53,8 +53,14 @@ Verktygen ligger i repot `Template` (`../template/tools/`) (kopiera inte in dem 
 - Zoner: egen flik, bara SE1–SE4 (inga stadsnamn). Månad: "Om du följt planen" i %.
 - Användaren vill ha få ord, pilar/färger/emojis, ram runt kort (aldrig kantfärg), öre/kWh.
 
+## Session 2026-12-08 (50 förbättringar)
+- Gemensamt i `template/`: `apps.js` (Alla mina appar), `boot-guard.js` med `data-prefix` i alla appar, `build-single.mjs` behåller data-attribut, `tools/i18n-check.mjs`, `tools/test-all.mjs` (`node template/tools/test-all.mjs --ui [app]` från mappen ovanför apparna). `ui-run.js` ger nu felkod vid fel (dolde fel förut).
+- `single-html.yml` borttagen i alla appar; bygg HTML-filen själv. Budget `rates.yml`: låst checkout-version, ingen `-X theirs`.
+- Fitness: feltolerant sök, senaste först, rätt → inköpslista. Task: 💤 orörda ärenden (14 d), veckovy, sök i Ärenden. Budget: kopiera avvikelser från förra månaden, kortet Jämfört (snitt, samma månad i fjol). Football: matchdetaljer, logocache (`fns-logos`), nästa match för favoritlaget, lägg i kalendern (.ics). Shopping: pris per vara och summa, skanna QR. Power: årsvy, kostnad med egen förbrukning (kWh).
+- Ej gjort: fiber (saknas i data), fält/status/upprepning i Task (borttaget av användaren), textexport Budget (borttagen), slutspelsträd Football (ESPN nås inte härifrån), riktig telefon.
+- Password buddy: spec borttagen.
+
 ## Öppet
 - `presentation`/"Så ser de ut" på flyinggooner.github.io har bara skärmbilder av fyra appar; README där säger "One template, four apps". Lägg till Shopping buddy när den har skärmbilder och `docs/presentation.html`.
-- Fitness buddy, Task buddy, Budget buddy och Football har fortfarande `single-html.yml` (bot-commits). Stäng av som i Shopping buddy om varningarna om overifierade commits stör.
 - Power buddy: inte provad fullt på riktig telefon (användaren testar löpande).
 - Startsidans första bild säger "Fem appar" med fyra ikoner (Shopping och Power saknas).
