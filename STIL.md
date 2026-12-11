@@ -58,3 +58,10 @@ Neutrala ytor (samma i alla appar, 2026-11-17): ljust `--surface` `#f1f1f4`, `--
 
 ## Undantag
 - Fitness buddy: temat Griffeltavla (`html[data-theme="chalk"]`) är medvetet inte M3.
+
+## Finputs (polish.css, 2026-12-11)
+Gemensam fil från template, laddas sist i alla appar (efter `styles.css` och `motion.css`); ändra bara i `template/` och kopiera ut oförändrad.
+- 16 px sidomarginal (även vid skärmens rundade hörn), tal i jämn bredd (`tabular-nums`), skarp kantutjämning.
+- Vyrubrik = Headline small (24/32). Grupperna i Inställningar är fyllda kort (52 px höga, hörn `--r-lg`) med en tunn vinkel som vrids mjukt i stället för ▸.
+- Tryck på rader och kort: de ger efter lite (`scale: .985`) och fjädrar tillbaka. Scrim bakom dialoger tonar in. Byte ljust/mörkt tonar.
+- Allt rörligt stängs av vid "minska rörelse".
