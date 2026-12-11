@@ -65,3 +65,12 @@ Gemensam fil från template, laddas sist i alla appar (efter `styles.css` och `m
 - Vyrubrik = Headline small (24/32). Grupperna i Inställningar är fyllda kort (52 px höga, hörn `--r-lg`) med en tunn vinkel som vrids mjukt i stället för ▸.
 - Tryck på rader och kort: de ger efter lite (`scale: .985`) och fjädrar tillbaka. Scrim bakom dialoger tonar in. Byte ljust/mörkt tonar.
 - Allt rörligt stängs av vid "minska rörelse".
+
+### Design v2 (2026-12-11, användarens beslut: "som en dyr designbyrå")
+Medvetna avvikelser från strikt M3, alla i `polish.css`:
+- **Ordmärke:** appens namn 21 px, vikt 700, tät spärrning, med en 12 px märkesruta i `--primary` (ljusring 18 %). Versionen är en diskret etikett med hårfin ram.
+- **Bakgrundssken:** ett mjukt radiellt sken av `--primary` (16 %) högst upp, fast bakom innehållet.
+- **Kort:** hörn 24 px och en hårfin kant (`outline` i `--outline-variant` 55 %), ingen skugga.
+- **Vyrubrik:** 28/36, vikt 600, spärrning −0,025 em. Sektionsrubriker i versaler: vikt 600, spärrning 0,06 em.
+- **Flytande huvudknapp** (Nytt ärende, Ny lista): färgad skugga (M3 FAB, elevation 3).
+- **Navigeringsraden:** hårfin linje överst, vald etikett i vikt 700.
