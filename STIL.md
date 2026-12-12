@@ -44,7 +44,7 @@ Neutrala ytor (samma i alla appar, 2026-11-17): ljust `--surface` `#f1f1f4`, `--
 ## Navigeringsrad (Navigation bar)
 - Solid `--surface-container` i hela bredden, fast nertill, minst 80 px hög plus säker yta.
 - Ikon över etikett; aktiv flik = pill 64 × 32 px i `--secondary-container` bakom ikonen, etiketten i `--on-surface`; övriga i `--on-surface-variant`.
-- Inget glas, ingen skugga, ingen ram.
+- Inget glas, ingen ram, inga övertoningar (Design v5).
 
 ## Övrigt
 - Fokus: 3 px ram i `--primary`, 2 px avstånd.
@@ -66,22 +66,12 @@ Gemensam fil från template, laddas sist i alla appar (efter `styles.css` och `m
 - Tryck på rader och kort: de ger efter lite (`scale: .985`) och fjädrar tillbaka. Scrim bakom dialoger tonar in. Byte ljust/mörkt tonar.
 - Allt rörligt stängs av vid "minska rörelse".
 
-### Design v2 (2026-12-11, användarens beslut: "som en dyr designbyrå")
-Medvetna avvikelser från strikt M3, alla i `polish.css`:
-- **Ordmärke:** appens namn 21 px, vikt 700, tät spärrning, med en 12 px märkesruta i `--primary` (ljusring 18 %). Versionen är en diskret etikett med hårfin ram.
-- **Bakgrundssken:** ett mjukt radiellt sken av `--primary` (16 %) högst upp, fast bakom innehållet.
-- **Kort:** hörn 24 px och en hårfin kant (`outline` i `--outline-variant` 55 %), ingen skugga.
-- **Vyrubrik:** 28/36, vikt 600, spärrning −0,025 em. Sektionsrubriker i versaler: vikt 600, spärrning 0,06 em.
-- **Flytande huvudknapp** (Nytt ärende, Ny lista): färgad skugga (M3 FAB, elevation 3).
-- **Navigeringsraden:** hårfin linje överst, vald etikett i vikt 700.
-
-### Design v4 (2026-12-12, användarens beslut: "som ett miljardbolag")
-Gemensamt i `template/`: `polish.css` (lagret "Design v4") och den nya `polish.js` (vanligt skript efter `motion.js`, i `ASSETS`).
-- **Menyraden:** egna linjeikoner (SVG, 24 px, linje 1,75; vald flik 2,1 och fylld form för stjärna, blixt, hjärta) i stället för emojier. Emojin ligger kvar som dold text (textContent och tester oförändrade). Ny flik med ny emoji → lägg till den i `MAP`/`ICONS` i `polish.js`.
-- **Glidande markering:** den valda flikens pill glider till nästa flik med fjäder och sträcks lite i farten; ikonen studsar in.
-- **Bläddringspilar** ◀ ▶ ‹ › blir tunna vinklar (tecknet finns kvar som dold text).
-- **Tryck:** knappar ger efter (0,94, breda 0,975) och fjädrar tillbaka.
-- **Djup:** kort har en mjuk lagrad skugga (inre kort utan), dialoger en djup skugga.
-- **Ljus:** två sken av `--primary` högst upp som andas långsamt (18 s); märkesrutan fjädrar in vid start.
-- Kontroller i appens färg (`accent-color`), rubriker bryts jämnt (`text-wrap: balance`).
+### Design v5: M3 strikt (2026-12-12, användarens beslut: "perfekt Material Design, goda exempel")
+Ersätter Design v2 och v4. Apparna följer Material 3 utan egna avvikelser.
+- **Färger:** genererade med Googles Material Color Utilities (SchemeTonalSpot) från nyckelfärgen; blocket `M3-tokens` sist i varje apps `styles.css` (ljust och mörkt). Inga övertoningar, inget glas, inga sken – bara rena färgroller och tonade ytor.
+- **Ikoner:** Material Symbols (Apache 2.0) i menyraden via `polish.js`, outlined som standard och filled på vald flik. Emojin ligger kvar som dold text. Ny flik med ny emoji → `MAP`/`ICONS` i `polish.js`.
+- **Komponenter** (`polish.css`, lagret "Material 3 (Design v5)"): navigeringsrad 80 px i surface-container med pill 64×32 i secondary-container; kort hörn 12 utan ram; dialoger 28; FAB 16 i primary-container med elevation 3; chip 8; textfält 4; knappar helt runda; segmentknappar med ✓; snackbar i inverse-surface; sökfält 56 px.
+- **Typografi:** M3-skalan (Title large 22/28 för appnamnet, Title small/Label large 14/20 500, Label medium 12/16 500). Rubriker i normal skiftläge, inga versaler. Systemets typsnitt (Roboto kan inte laddas: CSP `default-src 'none'`).
+- **Tillstånd:** hover 8 %, tryck 10 % som lager över ytan (ingen skalning), fokus 3 px i secondary.
+- Fitness buddys kritatema (`data-theme="chalk"`) är undantaget och behåller sitt utseende.
 - Allt rörligt stängs av vid "minska rörelse" och under automatiska tester (`self.M3_FORCE = true` slår på).
