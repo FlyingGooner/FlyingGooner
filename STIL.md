@@ -67,6 +67,10 @@ Gemensam fil från template, laddas sist i alla appar (efter `styles.css` och `m
 - Allt rörligt stängs av vid "minska rörelse".
 
 ### Design v5: M3 strikt (2026-12-12, användarens beslut: "perfekt Material Design, goda exempel")
+**Grundregel: rent och minimalistiskt** (användaren, 2026-12-12). Visa bara det som behövs; det som redan syns på annat sätt tas bort
+(t.ex. inget "Slut" när tiden är borta, ingen prick när den gröna tidsetiketten finns, ingen ensam flik, ingen extra väljare).
+Vita/neutrala ytor, inga ramar, linjer eller toner som inte bär information; färg bara där den betyder något (live, resultat, zon).
+Förebild för Football: FotMob.
 Ersätter Design v2 och v4. Apparna följer Material 3 utan egna avvikelser.
 - **Färger:** genererade med Googles Material Color Utilities (SchemeTonalSpot) från nyckelfärgen; blocket `M3-tokens` sist i varje apps `styles.css` (ljust och mörkt). Inga övertoningar, inget glas, inga sken – bara rena färgroller och tonade ytor.
 - **Ikoner:** Material Symbols (Apache 2.0) i menyraden via `polish.js`, outlined som standard och filled på vald flik. Emojin ligger kvar som dold text. Ny flik med ny emoji → `MAP`/`ICONS` i `polish.js`.
