@@ -74,3 +74,14 @@ Medvetna avvikelser från strikt M3, alla i `polish.css`:
 - **Vyrubrik:** 28/36, vikt 600, spärrning −0,025 em. Sektionsrubriker i versaler: vikt 600, spärrning 0,06 em.
 - **Flytande huvudknapp** (Nytt ärende, Ny lista): färgad skugga (M3 FAB, elevation 3).
 - **Navigeringsraden:** hårfin linje överst, vald etikett i vikt 700.
+
+### Design v4 (2026-12-12, användarens beslut: "som ett miljardbolag")
+Gemensamt i `template/`: `polish.css` (lagret "Design v4") och den nya `polish.js` (vanligt skript efter `motion.js`, i `ASSETS`).
+- **Menyraden:** egna linjeikoner (SVG, 24 px, linje 1,75; vald flik 2,1 och fylld form för stjärna, blixt, hjärta) i stället för emojier. Emojin ligger kvar som dold text (textContent och tester oförändrade). Ny flik med ny emoji → lägg till den i `MAP`/`ICONS` i `polish.js`.
+- **Glidande markering:** den valda flikens pill glider till nästa flik med fjäder och sträcks lite i farten; ikonen studsar in.
+- **Bläddringspilar** ◀ ▶ ‹ › blir tunna vinklar (tecknet finns kvar som dold text).
+- **Tryck:** knappar ger efter (0,94, breda 0,975) och fjädrar tillbaka.
+- **Djup:** kort har en mjuk lagrad skugga (inre kort utan), dialoger en djup skugga.
+- **Ljus:** två sken av `--primary` högst upp som andas långsamt (18 s); märkesrutan fjädrar in vid start.
+- Kontroller i appens färg (`accent-color`), rubriker bryts jämnt (`text-wrap: balance`).
+- Allt rörligt stängs av vid "minska rörelse" och under automatiska tester (`self.M3_FORCE = true` slår på).
