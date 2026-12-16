@@ -30,7 +30,7 @@ laddas sist i alla appar. Ändra bara i `template/` och kopiera ut oförändrade
 - Ljusbrytning i kanten (Chrome-filter) används inte: Safari stöder det inte och CSP stoppar `data:`-bilder.
 
 ## Komponenter
-- **Menyraden:** flytande glaskapsel 12 px från kanterna (som menyn 2026-11-17/21), ikon över etikett, vald flik i appens färg med en lins (`.g-lens`) som glider med fjäder. Krymper till bara ikoner när man rullar nedåt, växer vid skroll uppåt eller tryck. Storleksbytet (2026-12-16): bredd och höjd glider på en mjuk kurva utan studs, etiketten tonas ut direkt och in först när kapseln vuxit, linsen följer fliken bild för bild.
+- **Menyraden:** flytande glaskapsel 12 px från kanterna (som menyn 2026-11-17/21), ikon över etikett, vald flik i appens färg med en lins (`.g-lens`) som glider med fjäder. Krymper till bara ikoner när man rullar nedåt, växer vid skroll uppåt eller tryck. Storleken följer skrollet (2026-12-16): 90 px nedåt krymper den hela vägen, uppåt växer den lika mycket, nära toppen är den alltid hel; släppt mitt emellan glider den till närmaste läge. Etiketten tonas snabbare än kapseln krymper, ikonerna syns hela tiden och linsen följer fliken bild för bild.
 - **Toppraden:** appens namn som ordmärke till vänster (24 px, fet), knappar till höger. Glas när innehållet rullar under. Versionen visas i Inställningar, inte i toppraden.
 - **Rubriker:** iOS-skalan – vyrubrik 34 px fet, sektionsrubrik 17 px halvfet, brödtext 17/15 px.
 - **Kort:** ogenomskinliga, `--surface-container`, 16 px hörn, ingen skugga eller ram.
