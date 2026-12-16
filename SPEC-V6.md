@@ -170,3 +170,21 @@ Varje steg ger en ny version per app och en ärlig rapport om vad som är testat
 2. **Varför togs Liquid Glass bort 2026-11-22?** Om det var prestanda, läsbarhet eller utseende påverkar det A2–A4 och A25.
 3. **Hur långt mot Instagram?** Mönstren i B (cirkelrad, rutnät, dubbeltryck och flöde) förändrar hur apparna fungerar, inte bara hur de ser ut. Välj alla, några eller bara utseendet (A).
 4. **Fitness buddys tema Griffeltavla:** ska det vara kvar som undantag?
+
+---
+
+## Läge 2026-12-16 (efter första omgången)
+
+Alla sex apparna har v6 (glass.css/glass.js från template), 20 finputsrundor och en första effektivisering. Alla tester gröna (enhet, node:test, UI i Chromium, i18n, säkerhet).
+
+**Gjort**
+- A: 1, 2, 3, 5–7, 10, 11, 13, 14, 16–19, 21–23. Delvis: 8 (rubriken tonar ut, men ingen liten rubrik i toppraden), 9, 15 (sökfält utan förstoringsglas), 20 (ingen Dynamic Type), 24 (inget automatiskt kontrasttest), 25 (inte mätt på riktig iPhone).
+- B: 26, 27 (alla appar), 33 (Power, Football), 35 (Power, Fitness), 38. Klasser finns men ingen app använder dem än: 30 (dubbeltryck), 34 (skelett), 36 (flikrad), 37 (tomt läge).
+- C: 41 delvis (lagren "Material 3 – strikt" och "M3-tokens" borttagna i alla appar; Football har kvar 80 `!important`), 55 delvis (`data-icon`), 56 delvis.
+- D: 61 (ikonerna förlustfritt komprimerade, ca 2,0 → 1,2 MB totalt; färgreducering provades men gav synliga band), 67 delvis (Footballs nedräkning vilar när appen är dold). Linsen mäts efter första ritningen: start med 4× strypt CPU Football 416 → 288 ms, Fitness 408 → 320 ms.
+- F: 91 delvis, 93, 95 delvis, 99 delvis (listor i stället för butiker), 97–98 delvis (personer och månader som cirklar).
+
+**Inte gjort än**
+- A4 (ljusbrytning, går inte i Safari och CSP stoppar `data:`), A12 (kontextmenyer).
+- B28, 31, 32, 39, 40.
+- C42–54, 57–60. D62–66, 68–80. E81–90. F92, 94, 96, 100.
