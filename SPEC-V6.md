@@ -1,6 +1,6 @@
 # Spec: Design v6 (Liquid Glass, inspirerad av Instagram på iOS) och 100 förbättringar
 
-Status: **förslag, inte beslutat** (2026-12-16). Inget är byggt än. När specen godkänns ersätter avsnitt A–B `STIL.md` (Design v5, strikt M3) och resten blir en arbetslista.
+Status: **beslutat 2026-12-16** ("Ersätt M3 helt, kör alla mönster, börja med Power buddy"). A–B finns i `STIL.md` och i `glass.css`/`glass.js`; övriga punkter är en arbetslista.
 
 Gäller alla sex apparna: Power buddy, Football not soccer, Fitness buddy, Task buddy, Budget buddy, Shopping buddy. Gemensamt arbete görs i `template/` och kopieras ut.
 

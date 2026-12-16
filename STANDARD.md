@@ -2,7 +2,7 @@
 
 > **Rekonstruerad 2026-11-28** ur hur de fyra apparna faktiskt är byggda (Task buddy, Fitness buddy, Budget buddy, Football, not soccer), eftersom originalet `../STANDARD.md` bara fanns på datorn. Finns originalet kvar: ersätt den här filen med det, och behåll gärna det som saknas där. Apparnas `CLAUDE.md` hänvisar hit med `../STANDARD.md`; i molnsessioner ligger filen i repot `FlyingGooner`.
 
-Stil: `STIL.md` (strikt Material 3). Gemensamma filer: repot `Template` (`../template/`, kopiera oförändrade, ändra bara i mallen och kopiera ut till alla appar).
+Stil: `STIL.md` (Design v6: Liquid Glass med mönster från Instagram). Gemensamma filer: repot `Template` (`../template/`, kopiera oförändrade, ändra bara i mallen och kopiera ut till alla appar).
 
 ## 1. Mobil-först PWA utan server
 - Byggd för telefon (390 px). Ingen inloggning, ingen server, inget konto, ingen synk.
