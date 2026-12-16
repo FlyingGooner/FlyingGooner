@@ -4,9 +4,9 @@
 
 Standard: `STANDARD.md`. Stil: `STIL.md`. Gemensamma filer: repot `Template` (`../template/`). Läget och hur testerna körs i molnet: `HANDOVER.md`.
 
-## Aktiva och pausade appar (2026-12-16)
-- **Aktiva:** Power buddy, Football not soccer, Fitness buddy. Bara dessa utvecklas.
-- **Pausade:** Task buddy, Budget buddy, Shopping buddy. Ingen utveckling, inga förbättringar och inga kopior av gemensamma filer från `template/` – bara om användaren uttryckligen ber om det (t.ex. en bugg som hindrar användning). Granskningar och "alla appar"-uppdrag gäller bara de aktiva. Det gäller även **Alla mina appar** när en ny app läggs till.
+## Prioritet (2026-12-16)
+- Används mest: Power buddy, Football not soccer, Fitness buddy – nya funktioner och förbättringar läggs där i första hand.
+- Alla appar hålls ändå i takt: gemensamma filer från `template/`, `STANDARD.md`, **Alla mina appar**, säkerhet och buggfixar gäller alla sex som vanligt.
 
 ## Arbetsflöde
 - Varje app har egen `CLAUDE.md`; den gäller före den här filen. Läs bara det avsnitt i `docs/SPEC.md` som berörs.
