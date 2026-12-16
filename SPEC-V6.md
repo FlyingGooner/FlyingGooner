@@ -173,18 +173,37 @@ Varje steg ger en ny version per app och en ärlig rapport om vad som är testat
 
 ---
 
-## Läge 2026-12-16 (efter första omgången)
+## Läge 2026-12-16 (efter andra omgången)
 
-Alla sex apparna har v6 (glass.css/glass.js från template), 20 finputsrundor och en första effektivisering. Alla tester gröna (enhet, node:test, UI i Chromium, i18n, säkerhet).
+Alla sex apparna har v6 (glass.css/glass.js från template). Cirkelraden (27) är borttagen i alla appar på användarens begäran. Alla tester gröna: enhet, node:test, i18n, säkerhet, lint, ASSETS, storlek, UI, UI utan glas, kontrast och första ritningen (`node template/tools/test-all.mjs --ui --perf`).
 
 **Gjort**
-- A: 1, 2, 3, 5–7, 10, 11, 13, 14, 16–19, 21–23. Delvis: 8 (rubriken tonar ut, men ingen liten rubrik i toppraden), 9, 15 (sökfält utan förstoringsglas), 20 (ingen Dynamic Type), 24 (inget automatiskt kontrasttest), 25 (inte mätt på riktig iPhone).
-- B: 26, 27 (alla appar), 33 (Power, Football), 35 (Power, Fitness), 38. Klasser finns men ingen app använder dem än: 30 (dubbeltryck), 34 (skelett), 36 (flikrad), 37 (tomt läge).
-- C: 41 delvis (lagren "Material 3 – strikt" och "M3-tokens" borttagna i alla appar; Football har kvar 80 `!important`), 55 delvis (`data-icon`), 56 delvis.
-- D: 61 (ikonerna förlustfritt komprimerade, ca 2,0 → 1,2 MB totalt; färgreducering provades men gav synliga band), 67 delvis (Footballs nedräkning vilar när appen är dold). Linsen mäts efter första ritningen: start med 4× strypt CPU Football 416 → 288 ms, Fitness 408 → 320 ms.
-- F: 91 delvis, 93, 95 delvis, 99 delvis (listor i stället för butiker), 97–98 delvis (personer och månader som cirklar).
+- A: 1–3, 5–8, 10, 11, 13–19, 21–24. Delvis: 9, 20 (iOS-skalan finns, ingen Dynamic Type), 25 (inte mätt på riktig iPhone).
+  - 8: liten rubrik i toppraden när vyns stora rubrik rullat under (centrerad, eller till vänster om något i toppraden är i vägen).
+  - 15: förstoringsglas i sökfälten.
+  - 24: kontrasttest (E83) och rättade färger i Power, Football och Task.
+- B: 26, 33 (Power, Football), 34 (Football: skelett i stället för "Laddar…"), 35 (Power, Fitness), 37 (Football Följer, Task Ärenden), 38.
+- C: 41 delvis (M3-lagren borttagna; Football har kvar 151 `!important`, lint varnar), 49 (`assets.mjs` kontrollerar ASSETS), 55 delvis, 56 (död kod borttagen: oanvända exporter, `#team-empty`), 59 delvis (gemensamma verktyg testas via test-all), 60 (`lint.mjs`).
+- D: 61, 62 (minifiering i build-single och WebP-bilder i Hjälp: single-HTML 16–33 % mindre, t.ex. Task 691 → 508 kB, Football 751 → 547 kB), 66 (Task, Fitness, Shopping ritar inte om när appen visas igen om inget ändrats), 67 delvis, 75 (FLIP mäts inte för listor över 50 rader), 79 (`perf.js`: första ritningen 132–168 ms med 4× strypt CPU), 80 (budget i `template/tools/budget.json`).
+- E: 81 (`visual.js --shots`, bilderna i `tools/tests/.shots/`, inte i git), 82 (UI-testerna även med hög kontrast och minskad genomskinlighet), 83 (`visual.js --contrast`), 86 (test-all med tabell), 87 (`release.mjs`), 88 (`sync.mjs`, kontrolleras i test-all).
+- F: 91 delvis, 93, 95 delvis.
 
-**Inte gjort än**
-- A4 (ljusbrytning, går inte i Safari och CSP stoppar `data:`), A12 (kontextmenyer).
-- B28, 31, 32, 39, 40.
-- C42–54, 57–60. D62–66, 68–80. E81–90. F92, 94, 96, 100.
+**Görs inte (med skäl)**
+- A4 ljusbrytning: SVG-filter i `backdrop-filter` fungerar inte i Safari, och CSP stoppar `data:`-filter.
+- A12 och B31 kontextmenyer/långt tryck: varje meny blir ett lager som måste in i appens Bakåt-logik (`nav.js`). Görs per app när en meny behövs.
+- B27, B30 och F97–F100: cirkelraden borttagen på begäran; dubbeltryck och appcirklar hörde till samma mönster.
+- B28, B32, B36, B39, B40, F92, F94, F96: nya funktioner, var och en sin egen ändring. Tas när de efterfrågas.
+- C42–C48, C51–C54, C58: stora omskrivningar av fungerande kod (gemensam base.css, ui-core, sw-mall, lager, typkontroll). Risken är större än vinsten nu; `nav.js` är 15–54 rader och olika i varje app.
+- C43 Cascade Layers: ändrar specificiteten för all befintlig CSS i alla appar.
+- C50 Football och Budget till ES-moduler: hela appen skrivs om; skriptordningen kontrolleras redan av testerna.
+- C57 presentation-filerna: varje app länkar till sin egen `docs/presentation.html` (README, standard.html); en flytt bryter publicerade länkar.
+- D63 Fitness `foods.js` som kolumner: filen byggs av `tools/data.ps1` (PowerShell), som inte finns i molnet.
+- D64 lat inläsning av vyer: single-HTML paketerar alla moduler, och startvyn ritas redan på 132–168 ms.
+- D65, D68–D74, D76–D78: liten eller ingen mätbar vinst i nuvarande appar (listorna har redan "Visa fler", siffror behöver tabular-nums i tabellerna, service workern är redan cache först med versionerad cache).
+- E84 axe-core och E85 WebKit: kräver beroende respektive webbläsare som inte finns här (bara Chromium).
+- E89 och E90: större testdata och Bakåt i alla lager – nästa steg för testerna.
+
+**Verktyg (template/tools)**
+- `node template/tools/test-all.mjs [--ui] [--shots] [--perf] [--update-budget] [app]` – allt i alla appar, tabell sist.
+- `node ../template/tools/release.mjs [--no-bump] [--no-ui]` i en app – höjer versionen, bygger single-HTML och Hjälp, kör testerna.
+- `node template/tools/sync.mjs [--check]` – kopierar gemensamma filer (listan i `apps.mjs`) till alla appar.

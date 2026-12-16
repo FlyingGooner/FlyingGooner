@@ -10,7 +10,7 @@ Standard: `STANDARD.md`. Stil: `STIL.md`. Gemensamma filer: repot `Template` (`.
 - Varje ändring som påverkar appen: höj patch i `version.js`, bygg om single-HTML (`node tools/build-single.mjs --out <app>.html`), kör testerna, en commit med svensk beskrivning.
 - Svaret till användaren slutar med den nya versionen ("Version: 0.2.18"). Flera appar: en version per app.
 - Kontrollera synliga ändringar i webbläsaren (Playwright, 400 px, ljust och mörkt tema) innan de beskrivs som klara. Säg ärligt vad som inte är testat.
-- Gemensamma filer (repot `Template`, `../template/`) ändras där och kopieras oförändrade till alla appar i samma omgång.
+- Gemensamma filer (repot `Template`, `../template/`) ändras där och kopieras oförändrade till alla appar i samma omgång: `node template/tools/sync.mjs` (listan i `template/tools/apps.mjs`). Release i en app: `node ../template/tools/release.mjs`. Alla tester: `node template/tools/test-all.mjs --ui --perf`.
 - Ny app: kopiera Task buddy, skriv `docs/SPEC.md` och `CLAUDE.md` först, lägg till den i **Alla mina appar** i alla appar och i `README.md` här och på `flyinggooner.github.io`.
 
 ## Säkerhet
