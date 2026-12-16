@@ -31,7 +31,7 @@ laddas sist i alla appar. Ändra bara i `template/` och kopiera ut oförändrade
 
 ## Komponenter
 - **Menyraden:** flytande glaskapsel 12 px från kanterna (som menyn 2026-11-17/21), ikon över etikett, vald flik i appens färg med en lins (`.g-lens`) som glider med fjäder. Har alltid full storlek – krympningen vid skroll togs bort 2026-12-16 (kändes onödig).
-- **Toppraden:** appens namn som ordmärke till vänster (24 px, fet), knappar till höger. Glas när innehållet rullar under. Versionen står som en liten etikett i toppraden (och i Inställningar).
+- **Toppraden:** appens namn som ordmärke till vänster (24 px, fet), knappar till höger. Glas när innehållet rullar under. Versionen står som en liten etikett i toppraden (och i Inställningar); i Power buddy som liten grå rad under namnet, så att knapparna får plats.
 - **Rubriker:** iOS-skalan – vyrubrik 34 px fet, sektionsrubrik 17 px halvfet, brödtext 17/15 px.
 - **Kort:** ogenomskinliga, `--surface-container`, 16 px hörn, ingen skugga eller ram.
 - **Knappar:** helt runda. Fylld (`--primary`) för huvudhandlingen, högst en per vy. Text i `--primary-text`. Röd (`--error`) för Ta bort/Radera.
