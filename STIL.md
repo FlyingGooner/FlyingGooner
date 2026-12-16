@@ -5,7 +5,7 @@ Spec och bakgrund: `SPEC-V6.md`. Referens i kod: de gemensamma filerna `glass.cs
 laddas sist i alla appar. Ändra bara i `template/` och kopiera ut oförändrade.
 
 ## Princip
-- **Innehållet först, glas bara på det som flyter ovanpå:** menyraden, toppraden när innehållet rullar under, sheets, toast och menyer. Aldrig glas på kort, listor eller innehåll.
+- **Innehållet först, glas bara på det som flyter ovanpå:** menyraden, sheets, toast och menyer. Aldrig glas på kort, listor eller innehåll.
 - **Svartvitt med en accent:** neutrala iOS-ytor (vitt / svart), appens nyckelfärg (`--primary`) på vald flik, huvudknapp, länkar och det som betyder något. Grönt/rött för resultat.
 - **Rent och minimalistiskt** (2026-12-12, gäller fortfarande): visa bara det som behövs.
 - Inspirerat av Instagram betyder mönster, inte kopia: ingen logga, övertoning, ikon, typsnitt eller namn från Instagram.
@@ -25,13 +25,13 @@ laddas sist i alla appar. Ändra bara i `template/` och kopiera ut oförändrade
 | Shopping buddy | `#f57c00` |
 
 ## Glas (material)
-- `--g-fill` (menyrad), `--g-fill-strong` (sheets, toast, topprad), `--g-blur` (`blur(14px) saturate(180%)`), ljuskant `--g-hi`, glans `--g-gloss`, skugga `--g-shadow`.
+- `--g-fill` (menyrad), `--g-fill-strong` (sheets, toast), `--g-blur` (`blur(14px) saturate(180%)`), ljuskant `--g-hi`, glans `--g-gloss`, skugga `--g-shadow`.
 - **Minska genomskinlighet** (`prefers-reduced-transparency`), **Öka kontrast** (`prefers-contrast: more`), webbläsare utan `backdrop-filter` och appens brytare **Genomskinligt glas** (`html[data-glass="off"]`, sparas i `<prefix>.glass`) → solida ytor.
 - Ljusbrytning i kanten (Chrome-filter) används inte: Safari stöder det inte och CSP stoppar `data:`-bilder.
 
 ## Komponenter
 - **Menyraden:** flytande glaskapsel 12 px från kanterna (som menyn 2026-11-17/21), ikon över etikett, vald flik i appens färg med en lins (`.g-lens`) som glider med fjäder. Har alltid full storlek – krympningen vid skroll togs bort 2026-12-16 (kändes onödig).
-- **Toppraden:** appens namn som ordmärke till vänster (24 px, fet), knappar till höger. Glas när innehållet rullar under. Versionen står som en liten grå rad under appnamnet (`.brand-col`, 2026-12-16) och i Inställningar – den tar ingen plats bland knapparna.
+- **Toppraden:** appens namn som ordmärke till vänster (24 px, fet), knappar till höger. Rullar med sidan och svävar aldrig över innehållet i någon app (2026-12-16; ingen liten rubrik i toppraden). Versionen står som en liten grå rad under appnamnet (`.brand-col`, 2026-12-16) och i Inställningar – den tar ingen plats bland knapparna.
 - **Rubriker:** iOS-skalan – vyrubrik 34 px fet, sektionsrubrik 17 px halvfet, brödtext 17/15 px.
 - **Kort:** ogenomskinliga, `--surface-container`, 16 px hörn, ingen skugga eller ram.
 - **Knappar:** helt runda. Fylld (`--primary`) för huvudhandlingen, högst en per vy. Text i `--primary-text`. Röd (`--error`) för Ta bort/Radera.
