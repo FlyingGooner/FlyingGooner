@@ -61,7 +61,7 @@ Gäller alla sex apparna: Power buddy, Football not soccer, Fitness buddy, Task 
 ## B. Mönster från Instagram (26–40)
 
 26. **Toppraden som Instagram:** appens namn som ordmärke till vänster (systemtypsnitt, fet, ingen bubbla) och 1–2 ikonknappar till höger (t.ex. Lägg till, Inställningar).
-27. **Cirkelrad överst ("höjdpunkter"):** en vågrätt rullbar rad med runda knappar och en ring i appens färg när det finns något nytt. Power: elområden. Football: följda lag (ring = match idag, pulserar vid live). Fitness: dagens måltider. Task: listor. Budget: månader. Shopping: butiker.
+27. **Cirkelrad överst ("höjdpunkter"):** en vågrätt rullbar rad med runda knappar och en ring i appens färg när det finns något nytt. Power: elområden. Football: följda lag (ring = match idag, pulserar vid live). Fitness: ingen (borttagen 2026-12-16 på användarens begäran). Task: listor. Budget: månader. Shopping: butiker.
 28. **Rutnät som Instagrams profil:** 3 kolumner med kvadrater för översikter, t.ex. Fitness månad (dag = ruta färgad efter mål), Power månad och Budget år.
 29. **Flöde av kort:** huvudvyn är ett lodrätt flöde av fullbreddskort med samma rytm (rubrikrad, innehåll, handlingsrad).
 30. **Dubbeltryck:** gilla/favorit med ett hjärta som poppar (Football: följ lag, Fitness: spara rätt som favorit, Shopping: vara till favoriter).

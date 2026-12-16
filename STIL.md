@@ -41,7 +41,7 @@ laddas sist i alla appar. Ändra bara i `template/` och kopiera ut oförändrade
 - **Ikoner:** egna linjeikoner i `glass.js` (24 × 24, 1,6 px, kontur – fylld på vald flik). Emojin ligger kvar som dold text. Ny flik: `data-icon="namn"` eller ny emoji i `MAP`.
 
 ## Mönster från Instagram (glass.css + appen)
-- **Cirkelrad** (`.g-stories`/`.g-story`): rullbar rad med runda knappar överst i huvudvyn; ringens färg betyder något i varje app (Power: nivån nu per elområde; Football: följda lag, röd live, grön match idag; Fitness: dagens måltider; Task: personer; Budget: månader; Shopping: listor).
+- **Cirkelrad** (`.g-stories`/`.g-story`): rullbar rad med runda knappar överst i huvudvyn; ringens färg betyder något i varje app (Power: nivån nu per elområde; Football: följda lag, röd live, grön match idag; Fitness: ingen (borttagen 2026-12-16); Task: personer; Budget: månader; Shopping: listor).
 - **Profilhuvud** (`.g-profile`) överst i Inställningar: appens ikon i en ring och tre tal.
 - **Dra nedåt för att uppdatera:** bara appar som hämtar data (Power, Football), `html[data-ptr]` + händelsen `glass:refresh`.
 - **Dubbeltryck** (`[data-dbl]` → hjärta + `glass:dbltap`), **skelett** (`.g-skel`), **tomt läge** (`.g-empty`), **flikrad med understrykning** (`.g-subtabs`).
