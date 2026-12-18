@@ -32,7 +32,7 @@ Stil: `STIL.md` (Design v6: Liquid Glass med mönster från Instagram). Gemensam
 
 ## 5. Kortet Data (backup, export, import) – undantag U5
 Varje app med användardata har kortet **Data** under Inställningar:
-- **Spara backup-fil** (`<app>-ÅÅÅÅ-MM-DD.txt`): alltid krypterad med den gemensamma `backup.js` (AES-GCM 256, PBKDF2-SHA256 600 000 iterationer, nytt salt och IV per fil, AAD `app|format|iter`). Lösenordet skapas automatiskt och sparas på enheten (`<prefix>.pwd`) så att en backup är ett tryck; **Välj egen kod**, **Visa** och **Kopiera** finns. Utan `crypto.subtle` sparas ingen fil.
+- **Spara backup-fil** (`<app>-ÅÅÅÅ-MM-DD.txt`): alltid krypterad (utom U7) med den gemensamma `backup.js` (AES-GCM 256, PBKDF2-SHA256 600 000 iterationer, nytt salt och IV per fil, AAD `app|format|iter`). Lösenordet skapas automatiskt och sparas på enheten (`<prefix>.pwd`) så att en backup är ett tryck; **Välj egen kod**, **Visa** och **Kopiera** finns. Utan `crypto.subtle` sparas ingen fil.
 - **Läs in backup-fil** (≤ 8 MB, strikt UTF-8) och **Klistra in text**: kuvertet `{app, format, exported, data}` (eller det krypterade kuvertet) kontrolleras → `validate()` → sammanfattning → bekräftelse → ersätter allt → **Ångra** i snackbar. Fel ändrar inget. En fil med annat lösenord frågar efter det.
 - **Påminnelse** om backup (vecka/månad/av).
 - **Radera all data** sist i kortet: bekräftelse, tar bort alla appens nycklar (även lösenordet) och inget annat.
@@ -53,4 +53,5 @@ Inställningar → Allmänt → **Alla mina appar**: varje app med Öppna, Ladda
 ## Undantag
 - **U5** – export/import och krypterad backup-fil (punkt 5). Godkänd 2026-11-08, utökad 2026-11-09, 2026-11-11 och 2026-11-13.
 - **U6** – Football, not soccer: nätanrop bara till ESPN:s öppna API (`site.api.espn.com`) och klubbmärken (`a.espncdn.com`), via `espnUrl()`, med storleks- och tidsgränser. Godkänd 2026-11-11.
+- **U7** – Airline buddy (`Airline-simulator`), endast denna app: backup-filen är okrypterad JSON (kuvertet `{app, format, exported, data}`), utan lösenord, eftersom spelet saknar personlig data. Import kontrolleras ändå med `validate()` och storleksgräns, och resten av punkt 5 gäller. Godkänd 2026-12-18.
 - Fitness buddy: `sessionStorage` bara för startskyddets flagga `sn.bootfix` (2026-11-22).
